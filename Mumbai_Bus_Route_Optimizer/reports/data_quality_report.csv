@@ -1,0 +1,30 @@
+dataset,check,count,handling,severity
+GTFS stops,Missing coordinates,0,Stop kept in tables; excluded from map and from distance weights.,info
+GTFS stops,Unparseable coordinates,0,Stop kept in tables; excluded from map and distance weights.,info
+GTFS stops,Out-of-range coordinates,0,Treated as missing coordinates.,info
+GTFS stops,Valid but outside MMR bounding box,0,Flagged only; value preserved.,info
+GTFS stops,Duplicate stop_id,0,First occurrence kept for the graph; duplicates listed in Dataset Explorer.,info
+GTFS stops,Stops sharing identical coordinates,627,Kept as separate nodes (different stop_id); shown in Dataset Explorer.,info
+GTFS stops,Stop names used by more than one stop_id,9216,Kept; same-name stops within 300 m are grouped for selection (see 'stop groups').,info
+GTFS stops,Missing stop_name,0,Displayed as '(unnamed stop <id>)'.,info
+GTFS routes,Duplicate route_id,0,First occurrence kept.,info
+GTFS trips,Duplicate trip_id,0,First occurrence kept.,info
+GTFS trips,Trips referencing unknown route_id,0,Kept; their edges carry the raw route_id.,info
+GTFS stop_times,Rows with non-numeric stop_sequence,0,Excluded from edge construction.,info
+GTFS stop_times,Rows referencing unknown stop_id,0,Excluded from edge construction.,info
+GTFS stop_times,Rows referencing unknown trip_id,0,Excluded from edge construction.,info
+GTFS stop_times,"Duplicate (trip_id, stop_sequence)",0,First occurrence kept.,info
+Graph,Self-loops (same stop twice in a row),560,Dropped: a self-loop never shortens a path.,info
+Graph,Negative scheduled time differences,0,Clipped to 0 minutes so Dijkstra weights stay non-negative.,info
+Graph,"Repeated (u,v) observations merged",3025560,Merged into one edge; route set and trip count kept as metadata.,info
+Graph,Consecutive-stop hops longer than 3.0 km,173,Kept (supported by trip data) but flagged in Dataset Explorer.,warning
+GTFS stops,Stops not served by any trip,232,"Kept in tables and map (grey); they have no edges, so routes to/from them are reported as impossible.",info
+OpenCity,Duplicate OBJECTID within stop layer,0,Kept; key = layer + OBJECTID.,info
+OpenCity,OBJECTIDs reused between stop and depot layers,24,Records disambiguated with a layer prefix (e.g. 'depot:3').,warning
+OpenCity,Records with invalid coordinates,0,Kept in tables; not matched.,info
+OpenCity,Duplicate stop names,5800,Kept; matched individually by location.,info
+OpenCity matching,Status: matched,5792,Reported; GTFS data is never modified.,info
+OpenCity matching,Status: unmatched,260,Reported; GTFS data is never modified.,info
+OpenCity matching,Status: location_only,191,Reported; GTFS data is never modified.,info
+OpenCity matching,Status: depot (not matched),24,Reported; GTFS data is never modified.,info
+OpenCity matching,GTFS stops matched by more than one OpenCity record,2557,Reported as possible duplicates.,info

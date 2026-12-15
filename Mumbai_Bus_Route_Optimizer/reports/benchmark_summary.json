@@ -1,0 +1,23 @@
+{
+  "pairs": 200,
+  "attempts": 807,
+  "seed": 42,
+  "reachable_share_of_random_pairs": 0.248,
+  "bfs_path_longer_km_share": 0.835,
+  "mean_extra_km_bfs": 2.717,
+  "max_extra_km_bfs": 46.333,
+  "mean_extra_edges_dijkstra": 4.75,
+  "mean_bfs_edges": 36.45,
+  "mean_dij_km": 21.97,
+  "median_bfs_ms": 1.774,
+  "median_dij_ms": 3.163,
+  "median_transfer_ms": 34.077,
+  "mean_bfs_visited": 2098.2,
+  "mean_dij_visited": 2198.8,
+  "mean_boardings_bfs_path": 9.22,
+  "mean_boardings_dij_path": 9.26,
+  "mean_boardings_transfer_aware": 3.33,
+  "dijkstra_never_longer_than_bfs": true,
+  "bfs_never_more_edges": true,
+  "transfer_never_more_boardings": true
+}
